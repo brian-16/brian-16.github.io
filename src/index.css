@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-body: "VT323", monospace;
+
+  --color-ink: #0b1f1a;
+  --color-cream: #f5f0e6;
+  --color-lotus: #ffe8d6;
+  --color-koi: #ff6b35;
+  --color-koired: #e8502a;
+  --color-foam: #7fd8c9;
+  --color-moss: #5f9e44;
+  --color-moss-dk: #3f7a35;
+  --color-moss-lt: #8cc95a;
+  --color-stone: #9aa3a0;
+  --color-slate: #0f2420;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--color-cream);
+    background: #155a56; /* shows for a frame before the pond draws */
+    overflow-x: hidden;
+    -webkit-font-smoothing: none;
+  }
+  ::selection {
+    background: var(--color-koi);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px dashed var(--color-lotus);
+    outline-offset: 3px;
+  }
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
